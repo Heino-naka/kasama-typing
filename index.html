@@ -370,7 +370,7 @@ body{background:#f3c896}
 @media (min-aspect-ratio:5/4) and (min-width:760px){.hero h1 small{margin-left:0}}
 
 /* タイトル：まろんちゃんは 栗の木の下に（よこ長の画面）*/
-.titlemar{display:none;position:fixed;z-index:1;pointer-events:none;margin:0;transform:translateX(-50%);
+.titlemar{display:none;position:fixed;z-index:3;pointer-events:auto;cursor:default;-webkit-tap-highlight-color:transparent;margin:0;transform:translateX(-50%);
   height:21vh;width:auto;left:max(9vw,calc(50vw - 76.6vh));bottom:1.4vh;filter:drop-shadow(0 6px 6px rgba(40,20,5,.35))}
 span.titlemar.marfb{width:16vh;height:16vh}
 @media (min-aspect-ratio:5/4) and (min-width:760px){
@@ -378,6 +378,8 @@ span.titlemar.marfb{width:16vh;height:16vh}
   .hero .mar-title{display:none}
 }
 @media (min-aspect-ratio:2000/960){.titlemar{left:13.3vw;height:10vw;bottom:.7vw}}
+.titlemar.hop{animation:marhop .5s ease-out}
+@keyframes marhop{0%{transform:translateX(-50%) translateY(0)}35%{transform:translateX(-50%) translateY(-2.6vh)}70%{transform:translateX(-50%) translateY(0)}85%{transform:translateX(-50%) translateY(-.9vh)}100%{transform:translateX(-50%) translateY(0)}}
 </style>
 </head>
 <body>
@@ -1774,6 +1776,17 @@ function reportToMap(){
 }
 reportToMap();
 
+
+/* ひみつ：トップ画面のまろんちゃんをクリック → えがお → くりひろいへ */
+(function(){const U='https://heino-naka.github.io/marron_gathering/';let go=false;
+const pre=new Image();pre.src='marron-smile.png';
+document.addEventListener('click',e=>{const t=e.target;
+ if(go||!t||!t.classList||!t.classList.contains('titlemar'))return;
+ go=true;if(t.tagName==='IMG')t.src='marron-smile.png';
+ t.classList.add('hop');try{SE&&SE.coin&&SE.coin()}catch(_){}
+ setTimeout(()=>{location.href=U},850)});
+window.addEventListener('pageshow',e=>{if(e.persisted){go=false;const t=document.querySelector('img.titlemar');if(t){t.src='marron-chara.png';t.classList.remove('hop')}}});
+})();
 </script>
 </body>
 </html>
